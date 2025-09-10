@@ -1,0 +1,9 @@
+## Interface: 100200
+## Title: My Party Scanner
+## Notes: Scans party/raid members against a personal database.
+## Author: [你的名字]
+## Version: 6.1
+## SavedVariables: MPS_Database
+
+Core.lua
+UI.lua
