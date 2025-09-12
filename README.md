@@ -1,0 +1,1 @@
+只用替换Interface里的UI.lua和Core.Lua即可
