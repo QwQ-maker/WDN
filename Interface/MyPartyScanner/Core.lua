@@ -29,9 +29,9 @@ function MPS:AddPlayerToDatabase(name, realm, note, isFromSync)
         if not isFromSync then print(name .. " 已经存在于数据库中。") end
         return false
     end
-    
-    MPS_Database[playerKey] = { name = name, realm = realm, note = note, added = date() }
-    
+
+        MPS_Database[playerKey] = { name = name, realm = realm, note = note, added = time() }
+
     if not isFromSync then
         print("成功将 " .. name .. " 添加到数据库。")
         self:BroadcastChange("ADD|" .. playerKey .. "|" .. note)
@@ -83,13 +83,13 @@ end
 
 -- 数据序列化: 将一个玩家的数据table转换成 "备注内容;添加时间" 格式的字符串
 function MPS:SerializePlayerData(data)
-    return ("%s;%s"):format(data.note, data.added or date())
+    return ("%s;%s"):format(data.note, data.added or time())
 end
 
 -- 数据反序列化: 将字符串转回数据table
 function MPS:DeserializePlayerData(str)
     local parts = split(str, ";")
-    return { note = parts[1] or "无", added = parts[2] or date() }
+    return { note = parts[1] or "无", added = tonumber(parts[2]) or time() }
 end
 
 -- 实时广播函数 (用于增、删、改操作)
